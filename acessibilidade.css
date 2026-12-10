@@ -314,3 +314,46 @@ main > div.position-relative > .mr-md-0 { position: relative; }
     box-shadow: none !important;
   }
 }
+
+/* ---------- 10. Contraste da barra transparente sobre o banner (1.4.3, 1.4.11) ----------
+ * Abaixo de 1050 px, no topo da página, a barra é transparente e o logo e o botão de menu
+ * ficam brancos por cima do banner: com uma foto clara, quase somem. Um degradê escuro atrás
+ * da barra garante o contraste com qualquer banner e mantém a barra "flutuando" sobre a imagem.
+ * Pior caso (banner branco): logo e ícones brancos sobre ~#4d4d4d, contraste de cerca de 8:1. */
+@media (max-width: 1050px) {
+  header.fixed-on-scroll:not(.fixed) {
+    background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.55) 55%,
+      rgba(0, 0, 0, 0) 100%);
+  }
+  /* a barra começa 10 px abaixo do topo da janela: cobre essa faixa também,
+     senão o banner "vaza" claro acima do degradê */
+  header.fixed-on-scroll:not(.fixed)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.72);
+    pointer-events: none;
+  }
+}
+
+/* ---------- 11. Fileira de serviços centralizada ----------
+ * Os 13 serviços somam 1.300 px, mas a área do site tem 1.140 px: a fileira começava na
+ * esquerda e passava da direita (já acontecia no original). Aqui ela usa a largura da página,
+ * fica centralizada, e os 13 itens dividem o espaço por igual numa fileira só. */
+section.servico-dt #fp-servicos {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1320px, 100vw - 40px);
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+section.servico-dt #fp-servicos > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
