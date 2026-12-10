@@ -1,0 +1,12 @@
+/*
+ * Ionicons 2.0.1 (licença MIT), servida da própria pasta.
+ * O site do MPT não permite que a fonte de ícones seja usada fora do domínio dele,
+ * então na cópia local os ícones (setas do menu, lupa, redes sociais) viravam quadrados.
+ * As classes (.ion-...) continuam vindo do ionicons.css do MPT; aqui só troca a origem da fonte.
+ */
+@font-face {
+  font-family: "Ionicons";
+  src: url("ionicons.woff") format("woff"), url("ionicons.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
